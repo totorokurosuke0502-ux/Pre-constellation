@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#19212f">
+
+    <title>Group B | Constellation Experiment</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="with-reference.css">
+
+</head>
+
+
+<body data-condition="WR">
+
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+
+            GROUP B
+
+        </a>
+
+        <span class="nav-label">
+
+            VISUAL INFORMATION ENGINEERING
+
+        </span>
+
+    </header>
+
+
+
+    <main class="experiment-container">
+
+
+        <!-- =================================
+             1. PARTICIPANT SESSION LOADING
+        ================================== -->
+
+        <section id="setup-section" class="experiment-section">
+
+
+            <p class="eyebrow">
+
+                PARTICIPANT ACCESS
+
+            </p>
+
+
+            <h1>Preparing your session.</h1>
+
+
+            <p class="section-description" id="setup-status">
+
+                Please wait while your participant
+                information and experiment are loaded.
+
+            </p>
+
+
+            <p id="setup-error" class="error-message" role="alert">
+
+            </p>
+
+
+            <a href="login.html" class="secondary-button">
+
+                ← Return to Participant Login
+
+            </a>
+
+
+        </section>
+
+
+
+        <!-- =================================
+             2. EXPERIMENT INSTRUCTIONS
+        ================================== -->
+
+        <section id="instructions-section" class="experiment-section" hidden>
+
+
+            <p class="eyebrow" id="instruction-phase">
+
+                DAY 1 — IMMEDIATE TEST
+
+            </p>
+
+
+            <h1>Your task.</h1>
+
+
+            <p class="section-description" id="instruction-description">
+
+                You will be presented with six star fields.
+
+                Your task is to reconstruct the Chinese
+                constellations that you have learned.
+
+            </p>
+
+
+            <div class="instruction-card">
+
+
+                <h2>How to complete the task</h2>
+
+
+                <ol class="instruction-list">
+
+                    <li>
+
+                        Select two stars to create a
+                        connection between them.
+
+                    </li>
+
+
+                    <li>
+
+                        Reconstruct the Chinese constellation
+                        as accurately as possible.
+
+                    </li>
+
+
+                    <li>
+
+                        Enter the name of the Chinese
+                        constellation if you remember it.
+
+                    </li>
+
+
+                    <li>
+
+                        Use Undo or Clear if you wish
+                        to modify your drawing.
+
+                    </li>
+
+
+                    <li>
+
+                        Use Next to move to the following
+                        constellation.
+
+                    </li>
+
+
+                    <li>
+
+                        Use Previous to return to an
+                        earlier constellation and revise
+                        your answer if necessary.
+
+                    </li>
+
+                </ol>
+
+
+
+                <!-- Reference-specific instructions -->
+
+                <div id="reference-instructions">
+
+
+                    <h2>Understanding the lines</h2>
+
+
+                    <p>
+
+                        Gold lines represent the Western
+                        constellation reference.
+
+                    </p>
+
+
+                    <p>
+
+                        Blue lines represent the connections
+                        that you have drawn.
+
+                    </p>
+
+
+                    <p>
+
+                        If a connection belongs to both
+                        constellations, you must still
+                        draw that connection yourself.
+
+                    </p>
+
+
+                </div>
+
+
+                <p>
+
+                    Please complete the task independently
+                    without using external reference materials.
+
+                </p>
+
+
+            </div>
+
+
+
+            <button id="begin-test" class="primary-button" type="button">
+
+                Begin Test →
+
+            </button>
+
+
+        </section>
+
+
+
+        <!-- =================================
+             3. CONSTELLATION DRAWING TASK
+        ================================== -->
+
+        <section id="drawing-section" class="experiment-section" hidden>
+
+
+            <!-- Experiment progress -->
+
+            <div class="experiment-header">
+
+
+                <div>
+
+                    <p id="test-phase" class="eyebrow">
+
+                        Immediate Test
+
+                    </p>
+
+
+                    <p id="current-dataset">
+
+                        Set 6A
+
+                    </p>
+
+                </div>
+
+
+                <span id="progress-text">
+
+                    1 / 6
+
+                </span>
+
+
+            </div>
+
+
+
+            <div class="progress-track">
+
+                <div id="progress-bar" class="progress-bar">
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Current constellation -->
+
+            <div class="constellation-heading">
+
+
+                <p class="eyebrow">
+
+                    WESTERN CONSTELLATION
+
+                </p>
+
+
+                <h2 id="western-constellation-name">
+
+                </h2>
+
+
+                <p class="section-description">
+
+                    Reconstruct the corresponding
+                    Chinese constellation by connecting
+                    the stars below.
+
+                </p>
+
+
+            </div>
+
+
+
+            <!-- Interactive star field -->
+
+            <div class="starfield-container">
+
+
+                <svg id="starfield" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%"
+                    style="touch-action: none;" aria-label="Interactive constellation drawing area">
+
+
+                    <!-- Background stars -->
+
+                    <g id="background-stars"></g>
+
+
+                    <!-- Western reference lines -->
+
+                    <g id="reference-lines"></g>
+
+
+                    <!-- Participant connections -->
+
+                    <g id="user-lines"></g>
+
+
+                    <!-- Selectable stars -->
+
+                    <g id="interactive-stars"></g>
+
+
+                </svg>
+
+
+            </div>
+
+
+
+            <!-- Drawing legend -->
+
+            <div class="legend">
+
+
+                <div id="reference-legend-item" class="legend-item" hidden>
+
+
+                    <span class="legend-line reference">
+
+                    </span>
+
+
+                    <span>
+
+                        Western Reference
+
+                    </span>
+
+
+                </div>
+
+
+
+                <div class="legend-item">
+
+
+                    <span class="legend-line user">
+
+                    </span>
+
+
+                    <span>
+
+                        Your Drawing
+
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Drawing controls -->
+
+            <div class="drawing-tools">
+
+
+                <button id="undo-button" class="secondary-button" type="button">
+
+                    Undo
+
+                </button>
+
+
+                <button id="clear-button" class="secondary-button" type="button">
+
+                    Clear
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- Chinese constellation name -->
+
+            <div class="form-group">
+
+
+                <label for="constellation-answer">
+
+                    Chinese Constellation Name
+
+                </label>
+
+
+                <input id="constellation-answer" type="text" placeholder="Enter the name if you remember it"
+                    autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="120">
+
+
+            </div>
+
+
+
+            <!-- Save status -->
+
+            <p id="save-status" class="save-status" role="status" aria-live="polite">
+
+            </p>
+
+
+            <p id="drawing-error" class="error-message" role="alert">
+
+            </p>
+
+
+
+            <!-- Task navigation -->
+
+            <div class="drawing-controls">
+
+
+                <button id="previous-button" class="secondary-button" type="button" disabled>
+
+                    ← Previous
+
+                </button>
+
+
+                <button id="next-button" class="primary-button" type="button">
+
+                    Next Constellation →
+
+                </button>
+
+
+            </div>
+
+
+            <p class="navigation-note">
+
+                You may return to earlier constellations
+                and revise your answers before submitting
+                the session.
+
+            </p>
+
+
+        </section>
+
+
+
+        <!-- =================================
+             4. FINAL SESSION CONFIRMATION
+        ================================== -->
+
+        <section id="review-section" class="experiment-section" hidden>
+
+
+            <p class="eyebrow">
+
+                SESSION REVIEW
+
+            </p>
+
+
+            <h1>Ready to submit?</h1>
+
+
+            <p class="section-description">
+
+                You have reached the end of this session.
+
+                You may return to review your answers
+                before submitting.
+
+            </p>
+
+
+            <div class="instruction-card">
+
+
+                <p>
+
+                    Once you submit this session,
+                    your answers will be recorded
+                    and can no longer be modified.
+
+                </p>
+
+
+            </div>
+
+
+            <p id="review-error" class="error-message" role="alert">
+
+            </p>
+
+
+            <div class="drawing-controls">
+
+
+                <button id="review-back-button" class="secondary-button" type="button">
+
+                    ← Review Answers
+
+                </button>
+
+
+                <button id="submit-session-button" class="primary-button" type="button">
+
+                    Submit Session →
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================
+             5. DAY 1 COMPLETION
+        ================================== -->
+
+        <section id="break-section" class="experiment-section" hidden>
+
+
+            <p class="eyebrow">
+
+                DAY 1 COMPLETED
+
+            </p>
+
+
+            <h1>Thank you for today.</h1>
+
+
+            <p class="section-description">
+
+                You have successfully completed
+                the first session of the experiment.
+
+                Your responses have been saved.
+
+            </p>
+
+
+
+            <div class="session-completion-card">
+
+
+                <p class="eyebrow">
+
+                    YOUR PARTICIPANT ID
+
+                </p>
+
+
+                <h2 id="break-participant-id" class="participant-ticket">
+
+                    —
+
+                </h2>
+
+
+                <p>
+
+                    Please write down or remember
+                    your participant ID.
+
+                    You will need it to access
+                    your next session.
+
+                </p>
+
+
+            </div>
+
+
+
+            <div class="instruction-card">
+
+
+                <h2>Your next session</h2>
+
+
+                <p>
+
+                    Please return tomorrow at the
+                    time arranged with the researcher.
+
+                </p>
+
+
+                <p>
+
+                    On your next visit, select
+                    Registered Participant on the
+                    homepage and enter the same
+                    participant ID.
+
+                </p>
+
+
+                <p>
+
+                    You do not need to complete
+                    the registration questionnaire again.
+
+                </p>
+
+
+            </div>
+
+
+
+            <a href="index.html" id="day1-home-button" class="primary-button">
+
+                Return to Homepage →
+
+            </a>
+
+
+        </section>
+
+
+
+        <!-- =================================
+             6. DAY 2 COMPLETION
+        ================================== -->
+
+        <section id="completion-section" class="experiment-section" hidden>
+
+
+            <p class="eyebrow">
+
+                EXPERIMENT COMPLETED
+
+            </p>
+
+
+            <h1>Your results.</h1>
+
+
+            <p class="section-description">
+
+                You have successfully completed
+                both experimental sessions.
+
+            </p>
+
+
+
+            <div class="results-grid">
+
+
+                <div class="result-card">
+
+
+                    <p>Immediate Test</p>
+
+
+                    <h2 id="immediate-score">
+
+                        —
+
+                    </h2>
+
+
+                </div>
+
+
+
+                <div class="result-card">
+
+
+                    <p>Delayed Test</p>
+
+
+                    <h2 id="delayed-score">
+
+                        —
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <p class="section-description">
+
+                Please complete the final questionnaire
+                to finish your participation.
+
+            </p>
+
+
+
+            <a href="survey.html" id="continue-survey-button" class="primary-button">
+
+                Continue to Final Survey →
+
+            </a>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+
+        <div class="footer-logo">
+
+            GROUP B
+
+        </div>
+
+
+        <p>
+
+            Visual Information Engineering
+
+        </p>
+
+
+        <p>
+
+            Ritsumeikan University | ISSE
+
+        </p>
+
+
+    </footer>
+
+
+
+    <!-- EXPERIMENT SCRIPTS -->
+
+    <script src="Js/drawing.js"></script>
+
+    <script src="Js/scoring.js"></script>
+
+    <script src="Js/script.js"></script>
+
+
+</body>
+
+</html>
